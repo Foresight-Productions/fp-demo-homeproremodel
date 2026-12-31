@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+HomePro Remodel, Wenatchee WA. Spec demo by Foresight Productions.
+Idea: in one of his showers the wall on the right went to the ceiling, and Ryan took it down to a pony wall. The page stands that wall up again, then takes it down to exactly where he left it.
+Motion verb: take down. Things only ever come down from the top: the wall, the photo in the picker.
+Signature moment: a plaster wall fills two thirds of the screen, drops to half height, then turns and becomes the real pony wall in his photo.
+Material: his finished shower photo, plaster and quartz sampled from his own job photos.
+Helps the business: the picker turns "I want a remodel" into a room, a complaint and a finished job to point at, ready to send.
+Fonts: Bellefair for the voice, Red Hat Text for the work.
+Color: tile white oklch(.965 .005 190), plaster oklch(.9 .018 70), river stone oklch(.29 .014 215), oak oklch(.79 .068 70), brass oklch(.6 .09 80).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePro Remodel | Kitchens and Bathrooms in Wenatchee, WA</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="Kitchen and bathroom remodels, decks, fences and trim in Wenatchee, led on site by Ryan McPherson. See finished rooms, then call 509-679-4183.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f1f5f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HomePro Remodel">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-homeproremodel/">
+<meta property="og:title" content="HomePro Remodel | Kitchens and Bathrooms in Wenatchee, WA">
+<meta property="og:description" content="Kitchen and bathroom remodels, decks, fences and trim in Wenatchee, led on site by Ryan McPherson.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-homeproremodel/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A marble-look shower with a half-height wall and clear glass, by HomePro Remodel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HomePro Remodel | Kitchens and Bathrooms in Wenatchee, WA">
+<meta name="twitter:description" content="Kitchen and bathroom remodels, decks, fences and trim in Wenatchee, led on site by Ryan McPherson.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-homeproremodel/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.className=matchMedia('(prefers-reduced-motion:reduce)').matches?'js':'js cine'</script>
+<style>
+html{scroll-behavior:smooth}
+/* the wall */
+.open{position:relative;background:var(--tile)}
+.stage{position:relative;overflow:hidden;overflow:clip}
+.room img{display:block;width:100%;height:auto}
+.room{display:block}
+.said{padding:2.4rem var(--pad) 0;max-width:42rem}
+.said h2{font-size:clamp(2.3rem,4.4vw,4.1rem)}
+.said p{margin-top:1.1rem}
+.wall{background:var(--plaster);padding:clamp(2.6rem,8vw,6rem) var(--pad)}
+.wall h1{font-size:min(17vw,8rem)}
+.wall .sub{max-width:27em;margin-top:1.6rem}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.6rem;margin-top:1.5rem}
+.here,.p,.shade,.cast,.skin,.grain{display:none}
+.cine .skin{display:block;position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;background:url(assets/light.webp) 0 0/100% 100%;will-change:transform}
+.cine .grain{display:block;position:absolute;inset:0;background:url(assets/plaster.webp);mix-blend-mode:multiply}
+.trim{background:#a07f6b}
+.cine .open{height:340svh}
+.cine .stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar))}
+.cine .room{position:absolute;z-index:1;left:0;top:var(--py,0px);width:var(--pw,100svh);will-change:transform}
+.cine .room img{width:100%;height:auto;max-width:none}
+.cine .p{z-index:2;display:block;position:absolute;inset:0;will-change:clip-path}
+.cine .cast{z-index:1;display:block;position:absolute;top:0;bottom:0;right:66.66%;width:9vw;background:linear-gradient(to left,oklch(.29 .014 60/.42),oklch(.29 .014 60/.12) 45%,transparent)}
+.cine .shade{display:block;position:absolute;inset:0;background:oklch(.29 .014 60);opacity:0;pointer-events:none}
+.end{background:linear-gradient(#998f83,#8f7e73 45%,#94847a)}
+.nose{z-index:3!important;background:linear-gradient(#ddd5ca,#cbbbac)}.top,.lip{z-index:3!important}
+.lip{background:#cbc9c8}
+.top{background:#eff0f0 url(assets/quartz.webp);background-blend-mode:multiply}
+.cine .wall{position:absolute;inset:0 0 0 33.33%;padding:0;background:none;margin-left:clamp(34px,4.2vw,64px)}
+.cine .face{overflow:hidden;overflow:clip}
+.cine .wall h1{position:absolute;left:clamp(16px,3.4vw,60px);top:4%;font-size:min(10.4vw,17svh);white-space:nowrap}
+.cine .wall .low{position:absolute;left:clamp(16px,3.4vw,60px);right:var(--pad);bottom:7%}
+.cine .here{display:block;position:absolute;left:calc(clamp(16px,3.4vw,60px) + var(--slip,0px));right:var(--pad);top:62%;font:400 min(6.4vw,12svh)/.95 var(--serif);letter-spacing:-.015em;visibility:hidden}
+.cine .stage .said{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:var(--col,33vw);max-width:none;padding:0 clamp(24px,3.2vw,56px) 3svh var(--pad)}
+.cine .stage .said h2{font-size:min(4.5vw,9.4svh)}
+.stage .said .next{margin-top:1.6rem}
+.cine .stage .said .btn{padding:0 1.1rem;white-space:nowrap}
+.br1{display:none}
+@media (max-aspect-ratio:5/4){
+ .cine .wall h1{font-size:min(16.6vw,10.4svh);top:5%}
+ .cine .here{font-size:min(12.4vw,8svh);top:61%}
+ .cine .wall{margin-left:clamp(26px,7.5vw,64px)}
+ .cine .wall .low{right:14px;bottom:4%}
+ .cine .stage .said{display:none}
+}
+@media (max-aspect-ratio:5/4) and (min-width:601px){.cine .wall h1{font-size:min(13vw,17svh)}.cine .here{font-size:min(9.4vw,8svh)}}
+@media (max-aspect-ratio:5/4) and (max-width:600px){.cine .br1{display:inline}.cine .br2{display:none}.cine .low .btn{width:100%;padding:0 .4rem}}
+@media (min-aspect-ratio:5001/4000){.cine .said.after{display:none}}
+html:not(.cine) .said.after{display:none}
+.said.after{padding-bottom:1rem}
+/* page */
+section h2{font-size:clamp(2.7rem,6vw,5.8rem)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44vw);gap:2rem 6vw;align-items:center;padding:clamp(3rem,11svh,7rem) var(--pad)}
+.pick{margin-top:clamp(1.8rem,5svh,3.4rem);display:grid;gap:1.4rem}
+.pick fieldset{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(.9rem,1.8vw,1.7rem);min-width:0}
+.pick legend{float:left;padding:0}
+.pick label{position:relative;display:inline-flex;align-items:center;min-height:52px;cursor:pointer;color:var(--mid)}.pick label,.pick legend{font:400 clamp(1.95rem,2.85vw,2.9rem)/1 var(--serif);letter-spacing:-.015em}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{padding:.1em 0;border-bottom:3px solid transparent;transition:color .2s}
+.pick label:hover span{border-color:var(--pale)}.pick input:checked+span{color:var(--stone);border-color:var(--brass)}.pick input:focus-visible+span{outline:2px solid var(--stone);outline-offset:5px}
+.frame{position:relative;aspect-ratio:1/1;overflow:hidden;overflow:clip;background:var(--pale)}.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.match .cap{margin-top:1.1rem;max-width:34em;font-size:1.12rem;min-height:3.1em}.match .acts{margin-top:.7rem}
+.does{position:relative;background:var(--stone)}.does>picture img{width:100%;height:min(104svh,72vw);object-fit:cover;object-position:50% 34%}
+.half,.desk{position:relative;background:var(--plaster) url(assets/plaster.webp);background-blend-mode:multiply}
+.half::before,.desk::before{content:"";position:absolute;left:-14px;right:0;top:-22px;height:22px;background:linear-gradient(#f3f4f4 0 45%,#b3afaa 46%)}
+.half{position:absolute;right:0;bottom:0;width:66.67vw;padding:clamp(2rem,6svh,3.6rem) var(--pad) clamp(2rem,6svh,3.4rem) clamp(26px,4vw,64px)}
+.half h2{font-size:clamp(2.4rem,4.4vw,4.2rem)}.half ul{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3vw;margin-top:1.8rem}.half h3{font-size:clamp(1.7rem,2.3vw,2.2rem)}.half h3 a{display:inline-flex;align-items:center;min-height:44px}
+.told{padding:clamp(4rem,14svh,9rem) var(--pad) clamp(3rem,10svh,6rem);display:grid;grid-template-columns:46vw minmax(0,1fr);gap:0 6vw}
+.told h2{grid-column:2;grid-row:1;padding-bottom:4rem}.told img{width:100%;height:auto}.told h3{font-size:clamp(2rem,3.2vw,3.1rem)}.told article p{margin-top:.9rem;max-width:33em}.src{color:var(--mid)}
+.one{grid-column:1;grid-row:1/3}.one>div{padding-top:1.6rem}.two{grid-column:2;grid-row:2;align-self:end}.two>div{padding-bottom:2rem}.two img{width:34vw}
+.crew{background:var(--stone);color:var(--tile);padding:clamp(3.6rem,12svh,7.5rem) var(--pad)}.crew h2{max-width:9.5em}.crew ul{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem 4vw;margin-top:clamp(2rem,7svh,4rem);align-items:end}
+.crew blockquote p{font:400 clamp(1.6rem,2.1vw,2.05rem)/1.16 var(--serif);letter-spacing:-.008em}.crew li:first-child blockquote p{font-size:clamp(1.95rem,3.5vw,3.4rem);line-height:1.04}.who{margin-top:1.1rem;color:oklch(.86 .009 200)}.who b{font-weight:600;color:var(--tile)}
+.know{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44vw);gap:1.6rem 6vw;padding:clamp(3.6rem,12svh,7.5rem) var(--pad)}
+.kh .ln{margin-top:.6rem}.qa{border-top:1px solid oklch(.29 .014 215/.35)}.qa:last-child{border-bottom:1px solid oklch(.29 .014 215/.35)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;min-height:62px;padding:.7rem 0;cursor:pointer;list-style:none;font:400 clamp(1.42rem,1.9vw,1.75rem)/1.1 var(--serif)}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--e)}.qa[open] summary::after{transform:translateY(3px) rotate(225deg)}.qa p{padding:0 2.6rem 1.4rem 0;max-width:38em}
+.go{position:relative;background:var(--oak);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,50vw);gap:3rem 5vw;padding:clamp(3.6rem,12svh,7rem) 0 0 var(--pad);align-items:end}
+.call{align-self:start;padding-bottom:3rem}.call h2{font-size:clamp(3.2rem,7vw,6.6rem)}.call p{margin-top:.4rem}.big{display:inline-flex;align-items:center;min-height:56px;margin-top:1.8rem;font:400 clamp(2.7rem,5vw,4.8rem)/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;text-decoration-color:var(--stone)}.go .ln{text-decoration-color:var(--stone)}
+.desk{margin-top:9svh;padding:clamp(2rem,6svh,3.6rem) var(--pad) clamp(2rem,6svh,3.4rem) clamp(26px,4vw,64px)}
+.write{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}.write label{font-weight:500}.write .w,.write .btn,.note{grid-column:1/-1}.write input,.write textarea{display:block;width:100%;min-height:52px;margin-top:.35rem;padding:.7rem .85rem;border:1px solid oklch(.29 .014 215/.6);border-radius:2px;background:var(--tile);color:var(--stone);font:400 1.06rem/1.4 'Red Hat Text',rf,Arial,sans-serif;resize:vertical}.write input:focus,.write textarea:focus{outline:2px solid var(--stone);outline-offset:1px}.note{min-height:1.5em;font-weight:500}
+.foot{background:var(--stone);color:var(--tile);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem;padding:1.4rem var(--pad)}.fl{display:flex;flex-wrap:wrap;gap:0 1.8rem}.foot a{display:inline-flex;align-items:center;min-height:44px}.foot :focus-visible{outline-color:var(--tile)}
+.bar{display:none}
+@media (max-width:900px){
+ .ask{grid-template-columns:1fr;padding:3rem var(--pad) 3rem}.pick{gap:.5rem;margin-top:1.2rem}.pick fieldset{gap:0 .95rem}.pick label{min-height:48px}.pick label,.pick legend{font-size:min(8.1vw,3.2rem)}
+ .match .frame{margin:0 calc(var(--pad)*-1);aspect-ratio:1/.92}
+ .does{background:var(--tile)}.does>picture img{height:48svh;object-position:50% 40%}.half{position:relative;width:auto;margin:-7svh 0 0 11vw;padding:1.7rem var(--pad) 1.6rem 24px}.half ul{gap:.6rem 1rem;grid-template-columns:1fr;margin-top:.8rem}.half li p{margin-top:-.2rem}
+ .told{display:block;padding:3.2rem var(--pad) 3rem}.told h2{padding-bottom:1.8rem}.one>picture img{height:56svh;object-fit:cover;object-position:60% 60%;margin:0 calc(var(--pad)*-1);width:100vw;max-width:none}.two{display:grid;grid-template-columns:1fr;margin-top:2.6rem}.two>picture{order:-1}.two img{width:72vw;height:46svh;object-fit:cover;object-position:50% 80%;margin-left:calc(28vw - var(--pad))}.two>div{padding:1.5rem 0 0}
+ .crew{padding-top:3.2rem;padding-bottom:3rem}.crew ul{grid-template-columns:1fr;gap:1.9rem;margin-top:1.8rem}.know{padding-top:3rem;padding-bottom:3rem}.know{grid-template-columns:1fr}
+ .go{grid-template-columns:1fr;gap:1.4rem;padding-top:3.4rem}.call{padding-bottom:1rem}.big{font-size:min(13.4vw,6rem);margin-top:1.2rem}.desk{margin:2rem 0 0 calc(11vw - var(--pad));padding-left:24px}
+}
+@media (max-width:768px){
+ .bar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.3fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--tile);box-shadow:0 -1px 0 oklch(.29 .014 215/.25);transition:transform .35s var(--e),visibility .35s}.bar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:500;text-decoration:none}.bar a:first-child{background:var(--stone);color:var(--tile)}.bar :focus-visible{outline-offset:-5px}.bar a:first-child:focus-visible{outline-color:var(--tile)}
+ .js .bar.off{transform:translateY(110%);visibility:hidden}
+}
+@media (max-width:480px){.write{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://foresight-productions.github.io/fp-demo-homeproremodel/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","GeneralContractor"],"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business","name":"HomePro Remodel","description":"Kitchen and bathroom remodels, decks, fences and trim in Wenatchee, led on site by Ryan McPherson. See finished rooms, then call 509-679-4183.","url":"https://www.homeproremodel.net/","telephone":"+1-509-679-4183","email":"homepro@nwi.net","image":"https://foresight-productions.github.io/fp-demo-homeproremodel/assets/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Wenatchee","addressRegion":"WA","postalCode":"98801","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wenatchee","geo":{"@type":"GeoCoordinates","latitude":47.4235,"longitude":-120.3103}},{"@type":"AdministrativeArea","name":"Douglas County"}],"employee":[{"@type":"Person","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#person-1","name":"Ryan McPherson","jobTitle":"General contractor"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-1"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-2"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-3"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-4"}}]},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-1","name":"Bathroom remodels","description":"Custom shower enclosures, bathtub upgrades, vanities, tile flooring and updated lighting and fixtures.","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/bathrooms/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-2","name":"Kitchen remodels","description":"Custom cabinetry, countertops, islands, backsplashes, sinks, fixtures and lighting.","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/kitchens/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-3","name":"Decks, fences and exterior work","description":"Composite or wood decks, railing, fences, privacy barriers and exterior painting.","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/decks-and-fences/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#service-4","name":"Trim and crown molding","description":"Base, door and window trim and crown molding, added or replaced.","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/trim/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"WebSite","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#website","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/","name":"HomePro Remodel","publisher":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"WebPage","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#page","url":"https://foresight-productions.github.io/fp-demo-homeproremodel/","name":"HomePro Remodel | Kitchens and Bathrooms in Wenatchee, WA","description":"Kitchen and bathroom remodels, decks, fences and trim in Wenatchee, led on site by Ryan McPherson. See finished rooms, then call 509-679-4183.","isPartOf":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#website"},"about":{"@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#business"}},{"@type":"FAQPage","@id":"https://foresight-productions.github.io/fp-demo-homeproremodel/#questions","mainEntity":[{"@type":"Question","name":"Can the wall by my shower come down?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. In the shower at the top of this page the wall went to the ceiling, and it became a half-height wall with glass above. It depends on what is inside yours, such as pipes, wires or something holding up the floor above. Ryan needs to see it before anyone can say."}},{"@type":"Question","name":"Who runs the job?","acceptedAnswer":{"@type":"Answer","text":"Ryan McPherson. He leads HomePro, he is on site, and he makes the tough calls himself. He grew up in North Central Washington."}},{"@type":"Question","name":"What areas does HomePro cover?","acceptedAnswer":{"@type":"Answer","text":"Wenatchee and the surrounding areas. One of the jobs on this page is a summer home at Turtle Rock in Douglas County. If you are farther out, call and ask."}},{"@type":"Question","name":"Does he only do whole rooms?","acceptedAnswer":{"@type":"Answer","text":"No. The work runs from new door trim or crown molding to a full kitchen. The shower on this page was, in his words, “a nice little shower update.”"}},{"@type":"Question","name":"What should I have ready?","acceptedAnswer":{"@type":"Answer","text":"The rough size of the room, a few photos, what bothers you most, and what has to stay. That is enough for a useful first call."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#ask">Skip to the rooms</a>
+<header><nav id="nav" aria-label="Main"><a class="brand" href="#top">HomePro Remodel</a><div class="nav-links" id="menu"><a href="bathrooms/">Bathrooms</a><a href="kitchens/">Kitchens</a><a href="decks-and-fences/">Decks and fences</a><a href="trim/">Trim</a><a href="about/">About Ryan</a><a class="tel" href="tel:+15096794183">509-679-4183</a></div><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></nav></header>
+<main>
+<section class="open" id="top" aria-label="One wall, taken down"><div class="stage">
+<picture class="room"><source type="image/avif" srcset="assets/shower-960.avif"><img src="assets/shower-960.webp" width="960" height="965" fetchpriority="high" alt="A finished shower: marble-look tile, a built-in niche, a corner bench, clear glass, and on the right a wall that stops at half height under a stone cap"></picture>
+<div class="cast" aria-hidden="true"></div>
+<div class="p trim" aria-hidden="true"></div><div class="p end" aria-hidden="true"></div><div class="p nose" aria-hidden="true"></div><div class="p top" aria-hidden="true"></div><div class="p lip" aria-hidden="true"></div>
+<div class="face f"><div class="skin" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="wall"><h1>Spaces <br class="br1">that <br class="br2">feel <br class="br1">right <br class="br2">to <br class="br1">live&nbsp;in.</h1>
+<div class="low"><p class="sub">HomePro Remodel does kitchens, bathrooms, decks and trim in Wenatchee. Ryan McPherson is on site for every job.</p><div class="acts"><a class="btn" href="tel:+15096794183">Call 509-679-4183</a><a class="ln" href="#ask">Start with your room</a></div></div>
+<p class="here" aria-hidden="true">Ryan took <br class="br1">it <br class="br2">down <br class="br1">to&nbsp;here.</p></div><div class="shade" aria-hidden="true"></div></div>
+<div class="said"><h2>“The wall on the right went to the&nbsp;ceiling.”</h2><p>That is how Ryan McPherson describes this shower. It got a pony wall, marble tile, a built-in niche, a corner bench and frameless glass.</p><p class="next acts"><a class="btn" href="#ask">What would you take down?</a><a class="ln" href="bathrooms/">See more bathrooms</a></p></div>
+</div></section>
+<section class="said after" aria-label="About this shower"><h2>“The wall on the right went to the&nbsp;ceiling.”</h2><p>That is how Ryan McPherson describes this shower. It got a pony wall, marble tile, a built-in niche, a corner bench and frameless glass.</p></section>
+<section class="ask" id="ask" aria-labelledby="askh">
+<div class="q"><h2 id="askh">What bothers you about the&nbsp;room?</h2>
+<form class="pick" aria-label="Pick a room and what bothers you">
+<fieldset class="rooms"><legend>My</legend><label><input type="radio" name="room" value="bath" checked><span>bathroom</span></label><label><input type="radio" name="room" value="kitchen"><span>kitchen</span></label><label><input type="radio" name="room" value="yard"><span>yard</span></label></fieldset>
+<fieldset class="feels"><legend>feels</legend><label><input type="radio" name="feel" value="0" checked><span>tight</span></label><label><input type="radio" name="feel" value="1"><span>dark</span></label><label><input type="radio" name="feel" value="2"><span>dated</span></label><label><input type="radio" name="feel" value="3"><span>hard to use</span></label></fieldset>
+</form></div>
+<figure class="match"><div class="frame"><picture><source type="image/avif" srcset="assets/slide-480.avif 480w, assets/slide-800.avif 800w, assets/slide-1000.avif 1000w" sizes="(max-width:900px) 100vw, 50vw"><img src="assets/slide-1000.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="A shower with white tile and a clear glass door that slides on a rail, beside a dark wood vanity"></picture></div>
+<figcaption><p class="cap" aria-live="polite">Ryan built this one with a glass door that slides, so nothing swings out into the room.</p><div class="acts"><a class="btn send" href="#go">Tell Ryan about mine</a><a class="ln mail" href="mailto:homepro@nwi.net">Or email it</a></div></figcaption></figure>
+</section>
+
+<section class="does" aria-labelledby="doesh"><picture><source type="image/avif" srcset="assets/pantry-800.avif 800w, assets/pantry-1200.avif 1200w, assets/pantry-1440.avif 1440w" sizes="100vw"><img src="assets/pantry-1440.webp" width="1440" height="1920" loading="lazy" decoding="async" alt="A long run of dark wood drawers under a pale stone counter, with white cabinets and open wood shelves above"></picture>
+<div class="half"><h2 id="doesh">What Ryan takes&nbsp;on</h2>
+<ul><li><h3><a href="kitchens/">Kitchens</a></h3><p>Custom cabinets, countertops, islands, backsplashes, sinks, fixtures and lighting.</p></li>
+<li><h3><a href="bathrooms/">Bathrooms</a></h3><p>Shower enclosures, bathtubs, vanities, tile floors and updated lighting.</p></li>
+<li><h3><a href="decks-and-fences/">Decks and fences</a></h3><p>Composite or wood decks, wood or aluminum railing, privacy fences and exterior paint.</p></li>
+<li><h3><a href="trim/">Trim</a></h3><p>Base, door and window trim, and crown molding, added or replaced.</p></li></ul></div></section>
+
+<section class="told" aria-labelledby="toldh"><h2 id="toldh">Two more, as Ryan tells&nbsp;it</h2>
+<article class="one"><picture><source type="image/avif" srcset="assets/spa-480.avif 480w, assets/spa-800.avif 800w, assets/spa-1000.avif 1000w" sizes="(max-width:900px) 100vw, 46vw"><img src="assets/spa-1000.webp" width="1000" height="1334" loading="lazy" decoding="async" alt="A gray bathroom with a white freestanding tub under a corner window and a long vanity with a pale top"></picture><div><h3>The jacuzzi went</h3><p>“Refreshing a 25-year-old floor plan without sacrificing its sophisticated sanctuary feel. Replaced an outdated jacuzzi with a sculptural freestanding tub and adding natural stone to the floor with tiled wainscot accent wall surround.”</p><p class="src">Wenatchee Valley</p></div></article>
+<article class="two"><div><h3>The summer place at Turtle&nbsp;Rock</h3><p>“See how whimsical penny-tile flooring, floor-to-ceiling subway tile, and natural oak accents modernized a riverside retreat without sacrificing its bright and breezy charm.”</p><p class="src">Guest bathroom, Douglas County</p></div><picture><source type="image/avif" srcset="assets/turtle-480.avif 480w, assets/turtle-808.avif 808w" sizes="(max-width:900px) 72vw, 34vw"><img src="assets/turtle-808.webp" width="808" height="1160" loading="lazy" decoding="async" alt="A guest bathroom with white subway tile to the ceiling, a white tub, a penny-tile floor and an oak vanity"></picture></article></section>
+
+<section class="crew" aria-labelledby="crewh"><h2 id="crewh">Ask the people who work beside&nbsp;him</h2>
+<ul><li><blockquote><p>“We know with confidence that when we refer a client to Ryan, they will be treated with the utmost care and receive a product they will&nbsp;love.”</p></blockquote><p class="who"><b>The plumber.</b> Nathan Berry, After Hours Plumbing &amp; Heating</p></li>
+<li><blockquote><p>“His projects are managed professionally, with clear scopes, timelines, and expectations in&nbsp;place”</p></blockquote><p class="who"><b>The glass shop.</b> Jeremy Nichols, The Glass Works</p></li>
+<li><blockquote><p>“We’re proud to work alongside a partner who values craftsmanship as much as we&nbsp;do.”</p></blockquote><p class="who"><b>The electricians.</b> Joe and Ashlee Shrigley, Shrigergy Electric</p></li></ul></section>
+
+<section class="know" aria-labelledby="knowh"><div class="kh"><h2 id="knowh">Before you&nbsp;call</h2><a class="ln" href="before-you-call/">A ten-minute list for your room</a></div><div>
+<details class="qa"><summary>Can the wall by my shower come down?</summary><p>Sometimes. In the shower at the top of this page the wall went to the ceiling, and it became a half-height wall with glass above. It depends on what is inside yours, such as pipes, wires or something holding up the floor above. Ryan needs to see it before anyone can say.</p></details>
+<details class="qa"><summary>Who runs the job?</summary><p>Ryan McPherson. He leads HomePro, he is on site, and he makes the tough calls himself. He grew up in North Central Washington.</p></details>
+<details class="qa"><summary>What areas does HomePro cover?</summary><p>Wenatchee and the surrounding areas. One of the jobs on this page is a summer home at Turtle Rock in Douglas County. If you are farther out, call and ask.</p></details>
+<details class="qa"><summary>Does he only do whole rooms?</summary><p>No. The work runs from new door trim or crown molding to a full kitchen. The shower on this page was, in his words, “a nice little shower update.”</p></details>
+<details class="qa"><summary>What should I have ready?</summary><p>The rough size of the room, a few photos, what bothers you most, and what has to stay. That is enough for a useful first call.</p></details>
+</div></section>
+
+<section class="go" id="go" aria-labelledby="goh"><div class="call"><h2 id="goh">Which wall is in your&nbsp;way?</h2><a class="big" href="tel:+15096794183">509-679-4183</a><p><a class="ln" href="mailto:homepro@nwi.net">homepro@nwi.net</a></p><p>Ryan McPherson, HomePro Remodel<br>Wenatchee, WA 98801, and surrounding areas</p></div>
+<div class="desk"><form class="write" novalidate><label class="w">What do you want to change?<textarea name="msg" rows="4"></textarea></label><label>Name<input name="name" autocomplete="name"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><button class="btn" type="submit">Send it to Ryan</button><p class="note" role="status"></p></form></div></section>
+</main>
+<div class="bar off"><a href="tel:+15096794183">Call 509-679-4183</a><a href="#ask">Pick your room</a></div>
+<footer class="foot"><span>HomePro Remodel, Wenatchee, Washington.</span><span class="fl"><a href="before-you-call/">Before you call</a><a href="about/">About Ryan</a><a href="#top">Put the wall back up</a></span></footer>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script>
+<script defer src="assets/site.js"></script>
+</body>
+</html>
